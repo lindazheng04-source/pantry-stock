@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F7F4EF">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="日用品庫存">
+  <title>日用品庫存 · Pantry Stock</title>
+  <meta name="description" content="極簡家庭共用日用品庫存管理工具，支援一鍵加減、待補貨清單、離線兜底與 Google Sheets 雲端同步">
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem('bujo_theme_mode') || 'light';
+        var dark = mode === 'dark' || (mode === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#1E1D1B' : '#F7F4EF');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F7F4EF'/%3E%3Crect x='6' y='8' width='20' height='17' rx='2' fill='none' stroke='%23354F44' stroke-width='2'/%3E%3Cpath d='M6 13.5h20M12.5 18h7' stroke='%23354F44' stroke-width='1.9' stroke-linecap='square'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
+              <rect x="3.5" y="5.5" width="17" height="14"/>
+              <path d="M3.5 10.5h17"/>
+              <path d="M9.5 14.5h5"/>
+            </svg>
+          </span>
+          <div class="brand-text">
+            <h1 class="brand-title">日用品庫存</h1>
+            <p class="brand-subtitle">PANTRY STOCK · 家庭共用</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="icon-pill-btn" id="cloud-settings-btn" title="雲端同步與家人分享設定">
+            <span class="sync-dot" id="sync-status-dot" aria-hidden="true"></span>
+            <span class="pill-label" id="sync-status-label">本機模式</span>
+          </button>
+
+          <button type="button" class="icon-pill-btn" id="theme-toggle-btn" aria-label="切換白天與黑夜模式" title="切換白天／黑夜模式">
+            <span id="theme-btn-icon" aria-hidden="true"></span>
+            <span class="pill-label" id="theme-btn-label">白天</span>
+          </button>
+
+          <button type="button" class="btn btn-primary btn-sm" id="header-add-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span>新增</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- Pending sync / offline alert bar -->
+      <div id="sync-banner-root" hidden></div>
+
+      <!-- Top controls: actor & main tabs -->
+      <section class="top-controls" aria-label="操作身分與檢視切換">
+        <div class="actor-bar" id="actor-bar"></div>
+        <nav class="nav-tabs" id="nav-tabs" aria-label="主要檢視"></nav>
+      </section>
+
+      <!-- Dynamic content -->
+      <div id="app-content"></div>
+
+      <footer class="app-footer">
+        <div class="footer-left">
+          <span id="footer-sync-note">本機快取優先・支援離線操作與 Google Sheets 同步</span>
+          <span id="backup-reminder" class="backup-reminder" aria-live="polite"></span>
+        </div>
+        <div class="footer-controls">
+          <button type="button" class="footer-link" id="footer-cloud-btn">雲端設定</button>
+          <button type="button" class="footer-link" id="export-json-btn">匯出 JSON 備份</button>
+          <button type="button" class="footer-link" id="import-json-btn">匯入 JSON</button>
+          <input type="file" id="import-json-input" accept="application/json,.json" hidden>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal Root -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title" id="modal-sheet"></div>
+  </div>
+
+  <!-- Toast Root -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+/* Design Tokens: Warm Paper (Light) & Warm Charcoal (Dark) — Zero Pure Black */
+:root,
+[data-theme="light"] {
+  --bg-paper: #F7F4EF;
+  --bg-paper-deep: #EFEAE1;
+  --bg-header-glass: rgba(247, 244, 239, 0.95);
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #FAF8F4;
+  --bg-subtle: #F2EEE6;
+  --bg-backdrop: rgba(44, 43, 41, 0.42);
+
+  --accent-green: #354F44;
+  --accent-green-hover: #2A4037;
+  --accent-green-soft: #E9EFEA;
+  --accent-green-soft-hover: #DCE6DF;
+  --accent-green-border: #C3D0C7;
+  --on-accent: #FCFBF8;
+
+  --ink-primary: #2C2B29;
+  --ink-secondary: #5E5A52;
+  --ink-muted: #8A847A;
+  --ink-faint: #B5AEA2;
+
+  --border: #E4DED3;
+  --border-strong: #CCC4B6;
+  --border-focus: #354F44;
+
+  /* 3-tier stock status palette (warm stationery tones) */
+  --status-ok: #354F44;
+  --status-ok-bg: #E9EFEA;
+  --status-ok-border: #C3D0C7;
+
+  --status-low: #99692C;
+  --status-low-bg: #F8F1E3;
+  --status-low-border: #E3D1AE;
+
+  --status-empty: #8F5448;
+  --status-empty-bg: #F6ECEA;
+  --status-empty-border: #DEC5C0;
+
+  --font-serif: "Songti TC", "PMingLiU", "Noto Serif CJK TC", "STSong", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  --container-max: 740px;
+  --ease: 150ms ease;
+}
+
+[data-theme="dark"] {
+  --bg-paper: #1E1D1B;
+  --bg-paper-deep: #23211F;
+  --bg-header-glass: rgba(30, 29, 27, 0.95);
+  --bg-card: #282623;
+  --bg-card-hover: #302D29;
+  --bg-subtle: #312E2A;
+  --bg-backdrop: rgba(18, 17, 16, 0.68);
+
+  --accent-green: #6B9080;
+  --accent-green-hover: #7CA392;
+  --accent-green-soft: #24302B;
+  --accent-green-soft-hover: #2C3B34;
+  --accent-green-border: #3E554B;
+  --on-accent: #1E1D1B;
+
+  --ink-primary: #E6E2DC;
+  --ink-secondary: #B5AFA6;
+  --ink-muted: #8E887E;
+  --ink-faint: #6D6860;
+
+  --border: #3A3733;
+  --border-strong: #4E4A44;
+  --border-focus: #6B9080;
+
+  --status-ok: #6B9080;
+  --status-ok-bg: #24302B;
+  --status-ok-border: #3E554B;
+
+  --status-low: #D6AB64;
+  --status-low-bg: #322B20;
+  --status-low-border: #564933;
+
+  --status-empty: #C98276;
+  --status-empty-bg: #312422;
+  --status-empty-border: #5A3E39;
+}

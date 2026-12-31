@@ -1,0 +1,25 @@
+{
+  "name": "日用品庫存 · Pantry Stock",
+  "short_name": "日用品庫存",
+  "description": "極簡家庭共用日用品庫存管理工具，支援一鍵加減、待補貨清單、離線兜底與 Google Sheets 雲端同步",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F4EF",
+  "theme_color": "#F7F4EF",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

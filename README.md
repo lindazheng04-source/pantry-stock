@@ -1,2 +1,72 @@
-# pantry-stock
-Minimalist family pantry stock manager with Google Sheets + Apps Script sync and offline PWA support
+# 日用品庫存 · Pantry Stock
+
+極簡家庭共用日用品庫存管理工具，延續「紙上書桌（BuJo Hub）」暖紙米白／暖炭灰雙模式視覺風格，前端部署於 GitHub Pages（支援 PWA 離線快取），後端採用 **Google Sheets + Google Apps Script** 作為輕量雲端資料庫。
+
+- 線上入口：`https://lindazheng04-source.github.io/pantry-stock/`
+- 統一書桌入口：`https://lindazheng04-source.github.io/bujo-hub/`
+
+---
+
+## 功能亮點
+
+- **雙模式護眼視覺（嚴禁死黑）**：白天米白紙底 `#F7F4EF` + 墨綠 `#354F44`；黑夜暖炭灰 `#1E1D1B` + 鼠尾草綠 `#6B9080`，頁首右上角一鍵切換並存於 `localStorage`。
+- **分類與三段狀態燈號**：支援「衛浴／廚房／清潔／常備」四類，依安全庫存線自動呈現 **充足／偏少／見底** 燈號，低於或等於安全線自動標記「待補貨」。
+- **一鍵 `-1` / `+1` 與離線兜底**：點擊即刻更新畫面並背景同步至 Google Sheets；離線或網路失敗時操作會安全留在待同步佇列，恢復連線後自動重送或點擊一鍵重試，不丟失紀錄。
+- **待補貨清單**：自動彙整見底／偏少品項，支援「一鍵複製純文字清單」（方便貼給媽媽或丟 LINE 群組）與「單筆／批量買齊回填」。
+- **身分切換與異動紀錄**：快速切換「我」／「媽媽」或自訂暱稱，於 `Logs` 工作表精簡保留時間、品項、異動量與操作人。
+- **備份與 PWA**：保留 `lastBackupAt` 提醒與 JSON 匯出／匯入（檔名格式 `pantry-stock-backup-YYYY-MM-DD.json`），可加入手機主畫面。
+
+---
+
+## Google Sheets + Apps Script 設定步驟
+
+### 1. 建立試算表與工作表欄位
+
+建立一份新的 Google 試算表（例如命名為 `家庭日用品庫存`）。你可以手動建立以下兩個工作表，或在步驟 2 直接執行一次 `setupSheets` 自動建表：
+
+#### 工作表 1：`Items`
+| 欄位 | 說明 | 範例 |
+| --- | --- | --- |
+| `id` | 品項唯一識別碼（由系統自動產生） | `ps-a1b2c3d4` |
+| `name` | 品項名稱 | `抽取式衛生紙` |
+| `category` | 分類（`衛浴`／`廚房`／`清潔`／`常備`） | `衛浴` |
+| `quantity` | 目前數量 | `2` |
+| `unit` | 單位（如 `卷`、`瓶`、`包`、`盒`） | `包` |
+| `minThreshold` | 安全庫存線（≤ 此值自動列為待補貨） | `3` |
+| `updatedBy` | 最後更新者 | `媽媽` |
+| `updatedAt` | 最後更新時間（ISO 格式） | `2026-12-31T02:47:02.000Z` |
+
+#### 工作表 2：`Logs`
+| 欄位 | 說明 | 範例 |
+| --- | --- | --- |
+| `timestamp` | 異動時間（ISO 格式） | `2026-12-31T02:47:02.000Z` |
+| `itemName` | 品項名稱 | `洗碗精` |
+| `delta` | 異動量或操作類型 | `-1`、`+1`、`+2`、`新增 (1瓶)` |
+| `actor` | 操作人（預設「我」／「媽媽」或自訂暱稱） | `媽媽` |
+
+---
+
+### 2. 貼入 `Code.gs` 並部署為 Web App
+
+1. 在該 Google 試算表上方點選 **「擴充功能 → Apps Script」**。
+2. 清空預設內容，將本專案 [apps-script/Code.gs](./apps-script/Code.gs) 的完整程式碼貼入並儲存。
+3. **（選填）設定簡易通行碼（Passcode）**：
+   - 方法 A（推薦）：點左側齒輪 **「專案設定 → 指令碼屬性 → 新增指令碼屬性」**，屬性名稱填 `PANTRY_KEY`，值填自訂通行碼（例如 `home2026`）。
+   - 方法 B：直接修改 `Code.gs` 最上方的 `const ACCESS_KEY = 'home2026';`。
+   - 若兩者都留空，則不驗證通行碼。
+4. 在 Apps Script 上方函式選單選擇 **`setupSheets`**，點選 **「執行」** 一次（首次會要求授權存取你的試算表），系統即會自動建立 `Items` 與 `Logs` 表頭與欄寬。
+5. 點選右上角 **「部署 → 新增部署」**：
+   - 類型：選擇 **「網頁應用程式（Web app）」**
+   - 執行身分：**「我（Me）」**
+   - 誰可以存取：**「所有人（Anyone）」**（這樣媽媽不需登入 Google 帳號也能讀寫，並搭配 Passcode 防外流）
+6. 複製部署完成後的 **網頁應用程式網址**（結尾為 `/exec`）。
+
+---
+
+### 3. 連結前端與分享給媽媽
+
+1. 開啟 `https://lindazheng04-source.github.io/pantry-stock/`，點右上角 **「本機模式」**（或頁尾 **「雲端設定」**）。
+2. 貼入剛剛的 `/exec` 網址與（選填）通行碼，按 **「儲存並立即同步」**。
+3. 在同一視窗點 **「複製『媽媽』專屬連結」**，直接傳給媽媽（例如透過 LINE）：
+   - 連結格式：`https://lindazheng04-source.github.io/pantry-stock/?api=...&key=...&actor=媽媽`
+   - 媽媽在手機點開後，前端會自動把網址、通行碼與操作人「媽媽」存入她的手機 `localStorage`，並立即清除網址列上的金鑰參數，**免登入 Google 帳號、免輸入任何設定** 即可直接加入主畫面使用。
